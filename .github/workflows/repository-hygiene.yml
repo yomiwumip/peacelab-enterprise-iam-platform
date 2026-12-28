@@ -1,0 +1,26 @@
+name: Documentation and Terraform checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  repository-hygiene:
+    name: Repository hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for accidentally committed secrets and state
+        shell: bash
+        run: |
+          set -euo pipefail
+          if find . -type f \( -name '*.tfstate' -o -name '*.tfstate.*' -o -name '*.pem' -o -name '*.key' -o -name '.env' \) -not -path './.git/*' | grep -q .; then
+            echo "Potential secret or Terraform state file found in the repository."
+            exit 1
+          fi
+          echo "No obvious private-key, environment or Terraform-state files found."
