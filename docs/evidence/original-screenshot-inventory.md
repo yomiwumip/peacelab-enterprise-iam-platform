@@ -1,0 +1,248 @@
+# Original screenshot inventory
+
+**222 source screenshots** were present in the mounted project upload set, timestamped from 8 to 13 December 2026.
+
+The original filenames are recorded below in chronological order. This inventory is not a claim that the binary images have been committed. Before publishing image files, inspect and redact secrets, tenant-specific identifiers and personal information.
+
+## 2026-12-08 (15)
+- `Screenshot 2026-12-08 221940.webp`
+- `Screenshot 2026-12-08 222538.webp`
+- `Screenshot 2026-12-08 222548.webp`
+- `Screenshot 2026-12-08 223026.webp`
+- `Screenshot 2026-12-08 223959.webp`
+- `Screenshot 2026-12-08 224153.webp`
+- `Screenshot 2026-12-08 224204.webp`
+- `Screenshot 2026-12-08 224232.webp`
+- `Screenshot 2026-12-08 224437.webp`
+- `Screenshot 2026-12-08 224528.webp`
+- `Screenshot 2026-12-08 225720.webp`
+- `Screenshot 2026-12-08 230444.webp`
+- `Screenshot 2026-12-08 231537.webp`
+- `Screenshot 2026-12-08 232821.webp`
+- `Screenshot 2026-12-08 235313.webp`
+
+## 2026-12-09 (28)
+- `Screenshot 2026-12-09 000021.webp`
+- `Screenshot 2026-12-09 003720.webp`
+- `Screenshot 2026-12-09 004520.webp`
+- `Screenshot 2026-12-09 005108.webp`
+- `Screenshot 2026-12-09 005150.webp`
+- `Screenshot 2026-12-09 005238.webp`
+- `Screenshot 2026-12-09 005253.webp`
+- `Screenshot 2026-12-09 005601.webp`
+- `Screenshot 2026-12-09 010724.webp`
+- `Screenshot 2026-12-09 011155.webp`
+- `Screenshot 2026-12-09 011225.webp`
+- `Screenshot 2026-12-09 011236.webp`
+- `Screenshot 2026-12-09 011256.webp`
+- `Screenshot 2026-12-09 011322.png`
+- `Screenshot 2026-12-09 011338.webp`
+- `Screenshot 2026-12-09 231455.webp`
+- `Screenshot 2026-12-09 231521.webp`
+- `Screenshot 2026-12-09 231608.webp`
+- `Screenshot 2026-12-09 231736.png`
+- `Screenshot 2026-12-09 231746.webp`
+- `Screenshot 2026-12-09 232034.webp`
+- `Screenshot 2026-12-09 232103.webp`
+- `Screenshot 2026-12-09 232542.webp`
+- `Screenshot 2026-12-09 232640(1).webp`
+- `Screenshot 2026-12-09 232640.webp`
+- `Screenshot 2026-12-09 233457.webp`
+- `Screenshot 2026-12-09 233523.webp`
+- `Screenshot 2026-12-09 233622.webp`
+
+## 2026-12-10 (56)
+- `Screenshot 2026-12-10 150054.webp`
+- `Screenshot 2026-12-10 150227.webp`
+- `Screenshot 2026-12-10 150329.webp`
+- `Screenshot 2026-12-10 150856.webp`
+- `Screenshot 2026-12-10 151839.webp`
+- `Screenshot 2026-12-10 152002.webp`
+- `Screenshot 2026-12-10 153643.webp`
+- `Screenshot 2026-12-10 155149.webp`
+- `Screenshot 2026-12-10 172919.webp`
+- `Screenshot 2026-12-10 172926.webp`
+- `Screenshot 2026-12-10 173003.webp`
+- `Screenshot 2026-12-10 174049.webp`
+- `Screenshot 2026-12-10 174103.png`
+- `Screenshot 2026-12-10 174112.png`
+- `Screenshot 2026-12-10 174312.webp`
+- `Screenshot 2026-12-10 174350.webp`
+- `Screenshot 2026-12-10 175122.png`
+- `Screenshot 2026-12-10 175322.webp`
+- `Screenshot 2026-12-10 175458.png`
+- `Screenshot 2026-12-10 175933.webp`
+- `Screenshot 2026-12-10 175948.webp`
+- `Screenshot 2026-12-10 180351.webp`
+- `Screenshot 2026-12-10 180833.webp`
+- `Screenshot 2026-12-10 181057.webp`
+- `Screenshot 2026-12-10 182242.webp`
+- `Screenshot 2026-12-10 182418.webp`
+- `Screenshot 2026-12-10 182811.webp`
+- `Screenshot 2026-12-10 182829.webp`
+- `Screenshot 2026-12-10 183456.webp`
+- `Screenshot 2026-12-10 183648.webp`
+- `Screenshot 2026-12-10 184827.webp`
+- `Screenshot 2026-12-10 185814.webp`
+- `Screenshot 2026-12-10 194257.webp`
+- `Screenshot 2026-12-10 194332.webp`
+- `Screenshot 2026-12-10 195349.webp`
+- `Screenshot 2026-12-10 195357.webp`
+- `Screenshot 2026-12-10 195603.webp`
+- `Screenshot 2026-12-10 200610.webp`
+- `Screenshot 2026-12-10 200818.webp`
+- `Screenshot 2026-12-10 202229.webp`
+- `Screenshot 2026-12-10 202824.webp`
+- `Screenshot 2026-12-10 203026.webp`
+- `Screenshot 2026-12-10 203047.webp`
+- `Screenshot 2026-12-10 205949.webp`
+- `Screenshot 2026-12-10 210251.webp`
+- `Screenshot 2026-12-10 214048.webp`
+- `Screenshot 2026-12-10 215808.webp`
+- `Screenshot 2026-12-10 220158.webp`
+- `Screenshot 2026-12-10 220905.webp`
+- `Screenshot 2026-12-10 221142.webp`
+- `Screenshot 2026-12-10 221157.webp`
+- `Screenshot 2026-12-10 222122.webp`
+- `Screenshot 2026-12-10 234219.webp`
+- `Screenshot 2026-12-10 235748.webp`
+- `Screenshot 2026-12-10 235759.webp`
+- `Screenshot 2026-12-10 235806.webp`
+
+## 2026-12-11 (93)
+- `Screenshot 2026-12-11 000015.webp`
+- `Screenshot 2026-12-11 000205.webp`
+- `Screenshot 2026-12-11 000309.webp`
+- `Screenshot 2026-12-11 000328.webp`
+- `Screenshot 2026-12-11 000642.webp`
+- `Screenshot 2026-12-11 000713.webp`
+- `Screenshot 2026-12-11 000733.webp`
+- `Screenshot 2026-12-11 000743.webp`
+- `Screenshot 2026-12-11 000755.webp`
+- `Screenshot 2026-12-11 000809.webp`
+- `Screenshot 2026-12-11 000819.webp`
+- `Screenshot 2026-12-11 000829.webp`
+- `Screenshot 2026-12-11 001648.webp`
+- `Screenshot 2026-12-11 001706.webp`
+- `Screenshot 2026-12-11 001756.webp`
+- `Screenshot 2026-12-11 001803.webp`
+- `Screenshot 2026-12-11 002238.webp`
+- `Screenshot 2026-12-11 002837.webp`
+- `Screenshot 2026-12-11 002938.webp`
+- `Screenshot 2026-12-11 003030.webp`
+- `Screenshot 2026-12-11 003046.webp`
+- `Screenshot 2026-12-11 003332.webp`
+- `Screenshot 2026-12-11 003340.webp`
+- `Screenshot 2026-12-11 003346.webp`
+- `Screenshot 2026-12-11 003504.webp`
+- `Screenshot 2026-12-11 010201.webp`
+- `Screenshot 2026-12-11 010807.webp`
+- `Screenshot 2026-12-11 012232.webp`
+- `Screenshot 2026-12-11 012409.webp`
+- `Screenshot 2026-12-11 144115.webp`
+- `Screenshot 2026-12-11 144406.webp`
+- `Screenshot 2026-12-11 144733.webp`
+- `Screenshot 2026-12-11 145101.webp`
+- `Screenshot 2026-12-11 150514.webp`
+- `Screenshot 2026-12-11 152539.webp`
+- `Screenshot 2026-12-11 153022.webp`
+- `Screenshot 2026-12-11 153234.webp`
+- `Screenshot 2026-12-11 153246.webp`
+- `Screenshot 2026-12-11 153255.webp`
+- `Screenshot 2026-12-11 153404.webp`
+- `Screenshot 2026-12-11 153412.webp`
+- `Screenshot 2026-12-11 154409.webp`
+- `Screenshot 2026-12-11 160754.webp`
+- `Screenshot 2026-12-11 160802.webp`
+- `Screenshot 2026-12-11 160911.webp`
+- `Screenshot 2026-12-11 160917.webp`
+- `Screenshot 2026-12-11 161020.webp`
+- `Screenshot 2026-12-11 161337.webp`
+- `Screenshot 2026-12-11 161725.webp`
+- `Screenshot 2026-12-11 161833.webp`
+- `Screenshot 2026-12-11 162315.webp`
+- `Screenshot 2026-12-11 162448.webp`
+- `Screenshot 2026-12-11 162604.webp`
+- `Screenshot 2026-12-11 162618.webp`
+- `Screenshot 2026-12-11 200907.webp`
+- `Screenshot 2026-12-11 201726.webp`
+- `Screenshot 2026-12-11 202046.webp`
+- `Screenshot 2026-12-11 203854.webp`
+- `Screenshot 2026-12-11 204106.webp`
+- `Screenshot 2026-12-11 204437.webp`
+- `Screenshot 2026-12-11 205243.webp`
+- `Screenshot 2026-12-11 210013.webp`
+- `Screenshot 2026-12-11 210320.webp`
+- `Screenshot 2026-12-11 210343.webp`
+- `Screenshot 2026-12-11 210429.webp`
+- `Screenshot 2026-12-11 210441.webp`
+- `Screenshot 2026-12-11 210607.webp`
+- `Screenshot 2026-12-11 210649.webp`
+- `Screenshot 2026-12-11 210713.webp`
+- `Screenshot 2026-12-11 210721.webp`
+- `Screenshot 2026-12-11 212208.webp`
+- `Screenshot 2026-12-11 212232.webp`
+- `Screenshot 2026-12-11 212307.webp`
+- `Screenshot 2026-12-11 212317.webp`
+- `Screenshot 2026-12-11 212408.webp`
+- `Screenshot 2026-12-11 212432.webp`
+- `Screenshot 2026-12-11 212448.webp`
+- `Screenshot 2026-12-11 212509.webp`
+- `Screenshot 2026-12-11 213031.webp`
+- `Screenshot 2026-12-11 221417.webp`
+- `Screenshot 2026-12-11 221445.webp`
+- `Screenshot 2026-12-11 221546.webp`
+- `Screenshot 2026-12-11 223112.webp`
+- `Screenshot 2026-12-11 223808.webp`
+- `Screenshot 2026-12-11 225731.png`
+- `Screenshot 2026-12-11 230329.webp`
+- `Screenshot 2026-12-11 230400.webp`
+- `Screenshot 2026-12-11 231355.webp`
+- `Screenshot 2026-12-11 231437.webp`
+- `Screenshot 2026-12-11 234502.webp`
+- `Screenshot 2026-12-11 234542.webp`
+- `Screenshot 2026-12-11 235550.webp`
+- `Screenshot 2026-12-11 235556.webp`
+
+## 2026-12-12 (27)
+- `Screenshot 2026-12-12 000956.png`
+- `Screenshot 2026-12-12 001502.png`
+- `Screenshot 2026-12-12 001510.webp`
+- `Screenshot 2026-12-12 001624.webp`
+- `Screenshot 2026-12-12 003327.webp`
+- `Screenshot 2026-12-12 003626.webp`
+- `Screenshot 2026-12-12 003653.webp`
+- `Screenshot 2026-12-12 004513.webp`
+- `Screenshot 2026-12-12 004626.webp`
+- `Screenshot 2026-12-12 004639.webp`
+- `Screenshot 2026-12-12 015753.webp`
+- `Screenshot 2026-12-12 020429.webp`
+- `Screenshot 2026-12-12 020440.webp`
+- `Screenshot 2026-12-12 020819.webp`
+- `Screenshot 2026-12-12 021019.webp`
+- `Screenshot 2026-12-12 171739.webp`
+- `Screenshot 2026-12-12 232240.webp`
+- `Screenshot 2026-12-12 232303.webp`
+- `Screenshot 2026-12-12 232330.webp`
+- `Screenshot 2026-12-12 232559.webp`
+- `Screenshot 2026-12-12 232900.png`
+- `Screenshot 2026-12-12 234810.webp`
+- `Screenshot 2026-12-12 234816.webp`
+- `Screenshot 2026-12-12 235530.webp`
+- `Screenshot 2026-12-12 235540.webp`
+- `Screenshot 2026-12-12 235545.webp`
+- `Screenshot 2026-12-12 235752.webp`
+
+## 2026-12-13 (3)
+- `Screenshot 2026-12-13 000549.webp`
+- `Screenshot 2026-12-13 000620.webp`
+- `Screenshot 2026-12-13 000702.webp`
+
+## Publication checklist
+
+- [ ] Review each screenshot and map it to its implementation stage.
+- [ ] Redact access tokens, secrets, private keys, client secrets and recovery codes.
+- [ ] Remove or mask real employee personal data and any tenant identifiers not intended for publication.
+- [ ] Rename reviewed evidence using the stage filenames in [the evidence index](README.md).
+- [ ] Embed images in the relevant implementation guides.
+- [ ] Keep original evidence locally until the published copies have been verified.
