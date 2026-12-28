@@ -99,3 +99,10 @@ Screenshots belong in docs/images/ and must be sanitised, captioned and linked f
 
 ## License
 MIT.
+
+## Portfolio projects and evidence
+
+- [Related PeaceLab IAM projects](projects/README.md) — JML/RBAC, cross-IdP federation and self-service access/drift detection.
+- [Screenshot evidence index](docs/evidence/README.md) — stage mapping, naming convention and publication safety checks.
+- [Architecture and data flow](docs/architecture/README.md) — platform components and trust boundaries.
+- [Implementation roadmap](docs/implementation/README.md) — staged delivery from tooling through the protected HR API.
