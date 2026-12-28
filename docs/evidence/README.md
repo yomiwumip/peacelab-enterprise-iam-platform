@@ -54,3 +54,8 @@ Redact secrets and personal information. Never commit `terraform.tfstate`, crede
 ## Current repository status
 
 This index records the source screenshot set and the agreed naming convention. It is not a claim that all 222 binary image files have already been committed to GitHub. Each curated image should be added under `docs/images/` after review and mapped to its stage guide.
+
+
+## Original uploaded screenshot filenames
+
+The timestamped inventory of all 222 source screenshots is available in [original-screenshot-inventory.md](original-screenshot-inventory.md). The images themselves remain to be transferred and reviewed before publication.
