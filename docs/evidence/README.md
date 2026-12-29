@@ -1,61 +1,34 @@
-# Screenshot evidence index
+# Implementation evidence
 
-## Source set
+This directory organises visual evidence supporting the platform implementation. Evidence is most useful when it is shown beside the relevant technical explanation and identifies what the image demonstrates.
 
-The working conversation contains 222 screenshot files uploaded between 8 and 13 December 2026. They include:
-- terminal and editor evidence for Terraform and Python work;
-- Microsoft Entra ID users, groups, enterprise applications and API permissions;
-- Okta API Services, OIDC application and policy configuration;
-- Spacelift stack setup, environment variables, state and PR plan/apply screens;
-- GitHub Actions and pull-request checks;
-- employee portal and HR API implementation/testing.
+## Evidence areas
 
-## Original filenames
-
-The source filenames are timestamped as `Screenshot YYYY-MM-DD HHMMSS.webp` or `.png`. They are preserved in the original upload set and should be mapped to the corresponding stage before being renamed or embedded in stage guides.
-
-## Stage-specific image naming convention
-
-Use the following stable names for curated, reviewed images:
-
-| Stage | Evidence filename |
+| Stage | Evidence area |
 |---|---|
-| 01 | `step01-cli-tooling.png` |
-| 02 | `step02-repo-structure.png` |
-| 03 | `step03-users-csv.png` |
-| 04 | `step04-entra-service-principal.png` |
-| 05 | `step05-entra-users.png` |
-| 06 | `step06-entra-groups.png` |
-| 07 | `step07-entra-app-ca.png` |
-| 08 | `step08-okta-api-app.png` |
-| 09 | `step09-okta-users-groups.png` |
-| 10 | `step10-okta-oidc-app.png` |
-| 11 | `step11-okta-policies.png` |
-| 12 | `step12-jml-lifecycle.png` |
-| 13 | `step13-github-actions-ci.png` |
-| 14A | `step14a-spacelift-stack-summary.png` |
-| 14B | `step14b-spacelift-state-import.png` |
-| 14C | `step14c-spacelift-pr-plan.png` |
-| 15A–15H | Entra Spacelift stack wizard, source, vendor, behaviour, hooks, roles, optional steps and summary |
-| 16 | Employee Portal OIDC and PKCE configuration / sign-in evidence |
-| 17A | HR API app registration, Employees.Read scope and consent evidence |
-| 17B | HR API token validation and authorised/unauthorised test evidence |
+| 01–03 | Workstation tooling, repository structure and HR identity data |
+| 04–07 | Entra service principal, users, groups, enterprise application and Conditional Access |
+| 08–11 | Okta API Services integration, directory objects, OIDC application and policies |
+| 12 | Joiner–Mover–Leaver lifecycle |
+| 13 | GitHub Actions validation |
+| 14–15 | Spacelift stack configuration, state workflow, pull-request plans and approvals |
+| 16 | Employee Portal OIDC and PKCE |
+| 17A | HR API registration and delegated `Employees.Read` permission |
+| 17B | HR API token validation and access-control tests |
 
-## Publication and privacy checks
+## Evidence conventions
 
-Before publishing an image, inspect it for:
-- tenant, subscription, directory and application identifiers that should not be public;
-- email addresses, names or other personal information;
-- access tokens, secrets, private keys, client secrets or recovery codes;
-- local filesystem paths or other personal workstation details.
+Use descriptive filenames that identify the implementation stage and subject, for example:
 
-Redact secrets and personal information. Never commit `terraform.tfstate`, credentials, private keys or real employee rosters. Architecture illustrations must be labelled as diagrams, not screenshots.
+- `step01-cli-tooling.png`
+- `step05-entra-users.png`
+- `step10-okta-oidc-app.png`
+- `step13-github-actions-ci.png`
+- `step14c-spacelift-pr-plan.png`
+- `step17b-hr-api-token-validation.png`
 
-## Current repository status
+Captions should state the technical point demonstrated. Keep evidence close to the relevant implementation guide rather than presenting screenshots as a substitute for code or explanation.
 
-This index records the source screenshot set and the agreed naming convention. It is not a claim that all 222 binary image files have already been committed to GitHub. Each curated image should be added under `docs/images/` after review and mapped to its stage guide.
+## Security
 
-
-## Original uploaded screenshot filenames
-
-The timestamped inventory of all 222 source screenshots is available in [original-screenshot-inventory.md](original-screenshot-inventory.md). The images themselves remain to be transferred and reviewed before publication.
+Only publish evidence that is appropriate for a public repository. Do not expose credentials, bearer tokens, private keys, client secrets, recovery codes, real employee information or confidential tenant details. Use synthetic identities and remove sensitive values from screenshots and logs.
