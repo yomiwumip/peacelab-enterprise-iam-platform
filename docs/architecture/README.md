@@ -1,7 +1,24 @@
 # Architecture
 
-The platform has two independently managed identity-provider domains (Microsoft Entra ID and Okta) consuming a common HR-style roster. GitHub pull requests provide change control; GitHub Actions performs static validation; Spacelift provides remote state, speculative plans and a human approval boundary before apply.
+## Design
 
-The Employee Portal uses OpenID Connect authorisation code with PKCE. It then requests an OAuth 2.0 access token for the PeaceLab HR API using delegated Employees.Read. An ID token is for the client application; it must not be accepted as an API access token.
+The platform separates identity-provider configuration into two Terraform roots: Microsoft Entra ID and Okta. Both consume a common synthetic HR-style identity roster, while their state and provider credentials remain isolated.
 
-The rendered data-flow image is intended at iam-architecture-data-flow.png. The root README contains a text fallback.
+GitHub pull requests provide change review. GitHub Actions runs repository and Terraform checks. Spacelift is used for remote state and plan/apply governance, with human review before infrastructure changes are applied.
+
+## Identity and application flow
+
+The Employee Portal uses the OpenID Connect authorisation-code flow with PKCE. The portal authenticates the user and obtains an access token for the HR API with the delegated `Employees.Read` permission.
+
+The HR API acts as a resource server. It validates the access token's signature and claims, checks the required scope and applies group-based authorisation. An ID token is intended for the client application and must not be accepted as an API access token.
+
+## Trust boundaries
+
+- Entra and Okta have separate provider credentials and Terraform state.
+- The HR roster contains synthetic identity data only.
+- GitHub and Spacelift control infrastructure change delivery; they do not replace identity-provider authorisation.
+- The API independently validates tokens and enforces its own access policy.
+
+## Security considerations
+
+Use least-privilege provider identities, protect remote state, review planned changes and stage Conditional Access policies. Keep all secrets and tenant-specific sensitive values outside the repository.
