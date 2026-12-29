@@ -1,7 +1,18 @@
-# Microsoft Entra Terraform root
+# Microsoft Entra ID
 
-This directory manages Entra users, groups, enterprise applications, delegated permissions and Conditional Access as an independent Terraform root and state boundary.
+The Entra Terraform root manages workforce identity resources and application configuration independently from the Okta root.
 
-The project record describes a central HR roster at entra/users.csv, provisioning via csvdecode and for_each, security groups, a PeaceLab Employee Portal registration and a PeaceLab HR API registration exposing Employees.Read.
+## Scope
 
-Reconcile configuration with the last known working source and provider versions before applying. Use a non-production tenant and least-privilege credentials. Never commit state, tfvars, private keys, client secrets or real employee data.
+- Service-principal-based Terraform authentication
+- User provisioning from the synthetic HR identity roster
+- Security groups and group-based access mapping
+- Employee Portal enterprise application
+- HR API application registration and delegated `Employees.Read` scope
+- Conditional Access configuration
+
+## Engineering considerations
+
+Use deterministic identity keys and review changes to user and group membership before applying. Keep provider permissions narrowly scoped. Conditional Access changes should be staged carefully to avoid unintended account lockout.
+
+Configure tenant-specific values through secure environment variables or an approved secret store. Do not commit state, credentials, private keys, client secrets or real employee data.
