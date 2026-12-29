@@ -425,30 +425,8 @@ git push -u origin jml/onboard-or-offboard-user
 
 ---
 
-## 7. Screenshot Directory Checklist
-
-Place your captured screenshots in `docs/images/` using these exact filenames so every image link in this `README.md` renders cleanly on GitHub:
-
-* [ ] `docs/images/step01-cli-tooling.png`
-* [ ] `docs/images/step02-repo-structure.png`
-* [ ] `docs/images/step03-users-csv.png`
-* [ ] `docs/images/step04-entra-service-principal.png`
-* [ ] `docs/images/step05-entra-users.png`
-* [ ] `docs/images/step06-entra-groups.png`
-* [ ] `docs/images/step07-entra-app-ca.png`
-* [ ] `docs/images/step08-okta-api-app.png`
-* [ ] `docs/images/step09-okta-users-groups.png`
-* [ ] `docs/images/step10-okta-oidc-app.png`
-* [ ] `docs/images/step11-okta-policies.png`
-* [ ] `docs/images/step12-jml-lifecycle.png`
-* [ ] `docs/images/step13-github-actions-ci.png`
-* [ ] `docs/images/step14a-spacelift-stack-summary.png`
-* [ ] `docs/images/step14b-spacelift-state-import.png`
-* [ ] `docs/images/step14c-spacelift-pr-plan.png`
-
-```
-
-
 ## Phase 2 implementation
 
-The Phase 2 walkthrough extends this foundation with Spacelift-managed Entra GitOps, the employee hire demonstration, OIDC sign-in, and the OAuth 2.0 protected HR API. See [Phase 2 implementation guide](docs/implementation/phase-2.md).
+Continue with the [Phase 2 step-by-step guide](docs/implementation/phase-2.md), covering Entra GitOps, the end-to-end employee hire, OIDC sign-in, HR API registration and OAuth 2.0 API protection.
+
+For the implementation sequence, see [implementation guides](docs/implementation/README.md).
