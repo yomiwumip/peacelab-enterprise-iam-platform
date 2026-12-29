@@ -1,27 +1,46 @@
-# Implementation guide
+# Implementation guides
 
-The implementation is organised in the sequence below. Each stage should be read with its corresponding configuration, verification output and supporting evidence.
+The implementation documentation preserves the original Phase 1 and Phase 2 engineering sequence, including Terraform examples, CLI commands, portal configuration, validation, deployment workflow and troubleshooting.
+
+## Phase 1 — Multi-IdP IAM foundation
+
+The [main project README](../../README.md) contains the complete Phase 1 walkthrough:
 
 1. Workstation and CLI tooling
-2. Repository structure and Terraform root separation
-3. HR identity data model
-4. Entra service principal and permissions
-5. Entra user provisioning
-6. Entra security groups and role mapping
-7. Entra enterprise application and Conditional Access
-8. Okta API Services application and private-key JWT
-9. Cross-provider identity and group synchronisation
+2. Modular repository architecture
+3. HR CSV source of truth
+4. Entra service principal and Microsoft Graph permissions
+5. Entra user provisioning with `csvdecode` and `for_each`
+6. Department security groups and RBAC
+7. Enterprise application and Conditional Access
+8. Okta API Services app with Private Key JWT
+9. Cross-IdP user and group synchronisation
 10. Okta OIDC application and assignments
-11. Okta authentication policies
-12. Joiner–Mover–Leaver lifecycle scenarios
+11. Okta password, MFA and session policies
+12. Joiner–Mover–Leaver lifecycle tests
 13. GitHub Actions validation
-14. Spacelift remote state and approval workflow
-15. Entra GitOps stack and controlled apply
-15B. New employee hire through a pull request
-16. Employee Portal OIDC sign-in with Python PKCE
-17A. HR API registration and delegated `Employees.Read` permission
-17B. Flask HR API token validation and authorisation
+14. Spacelift GitOps, remote state and manual approval
 
-## Working method
+It also covers day-two JML operations, architecture decisions and security controls.
 
-For each stage, establish the objective, prerequisites and design decisions; implement the configuration; run the relevant validation; inspect the result; and record any limitations or follow-up work. Do not treat a configuration file or a successful syntax check as proof of a completed tenant deployment.
+## Phase 2 — GitOps, OIDC and protected API
+
+Follow the [Phase 2 implementation guide](phase-2.md):
+
+15. Entra Spacelift stack, state migration and environment configuration
+15B. End-to-end employee hire through GitHub PR and both Spacelift stacks
+16. Employee Portal OIDC sign-in using MSAL and PKCE
+17A. HR API registration and delegated `Employees.Read` scope
+17B. Flask API access-token validation and group-based authorisation
+
+## Application implementation
+
+- [HR API source and local run instructions](../../apps/hr-api/README.md)
+- [HR API Python implementation](../../apps/hr-api/api.py)
+- [MSAL API client and negative ID-token test](../../apps/hr-api/call_api.py)
+
+## Execution approach
+
+For each stage, follow the objective, prerequisites, exact commands and code, then validate the result. Review Terraform plans before applying. Use non-production tenants and synthetic identities. Keep tenant secrets, private keys, bearer tokens and Terraform state outside Git.
+
+The guides document the recorded implementation and provide reproducible steps. A command should only be described as currently passing when it has been run against the current checkout and environment.
