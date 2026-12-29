@@ -1,7 +1,14 @@
-# Okta Terraform root
+# Okta identity configuration
 
-This directory manages Okta users, groups, OIDC applications and authentication policies independently from the Entra Terraform root.
+The Okta Terraform root manages directory objects and application access independently from the Microsoft Entra root.
 
-The project record describes an OAuth 2.0 API Services application using Private Key JWT, shared-roster user/group synchronisation, OIDC application assignments, and password/MFA/session policies.
+## Scope
 
-Reconcile provider versions and configuration with the last known working source before planning. Keep Okta state separate from Entra state. Never commit private keys, tokens, secrets, state files or real employee data.
+- OAuth 2.0 API Services integration using private-key JWT authentication
+- User and group configuration based on the shared synthetic identity roster
+- OIDC application configuration and group assignments
+- Password, MFA and session policy configuration
+
+## Engineering considerations
+
+Keep Okta provider credentials and Terraform state separate from Entra. Review application assignments and policy scope before applying changes. Protect signing keys and tokens, and never commit credentials, state files or real employee data.
