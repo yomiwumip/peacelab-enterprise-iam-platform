@@ -601,3 +601,517 @@ Use the corresponding implementation screenshots beside the relevant chapter:
 - Step 17B: `docs/images/step17b-*.png`
 
 The screenshots should support the commands and outcomes described above. They are not substitutes for code or repeatable verification.
+
+
+---
+
+# Detailed execution notes from the Phase 2 lab
+
+The sections below preserve the operational sequence and the reasoning behind the implementation. They complement the overview above and give a clone-and-run path without exposing the original tenant's identifiers, employee sign-in names or credentials.
+
+## Step 15 — Create the Entra Spacelift stack
+
+### 15.1 Stack details
+
+In Spacelift, create a new stack with these settings:
+
+| Setting | Value |
+|---|---|
+| Stack name | `peacelab-entra` |
+| Space | `root` |
+| Label | `github-comment` |
+| Description | Microsoft Entra ID GitOps stack for PeaceLab |
+
+The label enables the GitHub pull-request plan-comment integration. Keep the stack name distinct from the existing Okta stack so that the two provider roots have separate state and deployment controls.
+
+### 15.2 Connect the source repository
+
+Select GitHub as the VCS provider and configure:
+
+| Setting | Value |
+|---|---|
+| Repository | `PeaceLabportal/IAM-Terraform` |
+| Branch | `main` |
+| Project root | `entra` |
+| Additional project glob 1 | `entra/users.yaml` |
+| Additional project glob 2 | `entra/users.csv` |
+| Sparse checkout paths | Leave blank unless the repository layout requires it |
+
+The project root scopes Terraform execution to the Entra directory. The additional globs are important because roster edits must trigger the stack even when the changed file is outside the Terraform HCL files.
+
+### 15.3 Select the vendor and Terraform version
+
+Choose the Azure / Microsoft Entra provider workflow used by the stack and pin Terraform to **1.5.7**, matching the recorded implementation. Keep the same version locally to reduce differences between local validation and remote planning.
+
+### 15.4 Configure execution behaviour
+
+Set the stack to use remote state and leave automatic deployment disabled. The recorded configuration uses:
+
+- Autodeploy: Off.
+- Secret masking: On.
+- Stack deletion protection: On.
+- Manual confirmation before apply.
+
+The purpose of disabling autodeploy is to make a successful plan pause for a human decision. The plan must be inspected for unexpected user replacement, group removal, app registration changes or destructive operations before confirmation.
+
+### 15.5 Import existing Terraform state
+
+The Entra configuration already manages resources created during Phase 1. The new stack must adopt the existing state rather than treating every resource as new.
+
+Use the Spacelift state import workflow to import the existing Entra `terraform.tfstate` into the new stack. Confirm the state belongs to the Entra root and not the Okta root. After import, trigger a plan and compare it with the expected current tenant state. A clean adoption plan should not propose recreating every existing object.
+
+Do not upload state to a public repository or paste it into chat. State can contain sensitive attributes even when provider secrets are masked.
+
+### 15.6 Configure stack environment variables
+
+Create the following environment variables in the stack's **Environment** area:
+
+| Variable | Purpose | Secret setting |
+|---|---|---|
+| `ARM_CLIENT_ID` | Entra automation application/client ID | Non-secret |
+| `ARM_CLIENT_SECRET` | Entra automation client secret value | Secret |
+| `ARM_TENANT_ID` | Directory tenant ID | Non-secret |
+| `TF_VAR_domain_name` | Tenant domain used by Terraform | Non-secret |
+| `TF_VAR_tenant_id` | Tenant ID consumed by Terraform variables | Non-secret |
+
+Use your own tenant values. Mark the client secret as secret so it is masked in run output. The original lab encountered `AADSTS7000215` because the secret **ID** was copied instead of the secret **Value**. Entra displays the value only when the secret is first created. If it is no longer available, create a replacement, copy its Value immediately, update the Spacelift secret and rerun the stack.
+
+### 15.7 Authenticate Azure CLI locally
+
+For an Entra-only tenant context without an Azure subscription, use:
+
+```bash
+az login --allow-no-subscriptions
+az account show --query tenantId -o tsv
+```
+
+This confirms the CLI session is associated with the intended directory. It does not replace the Spacelift service-principal credentials used by the remote stack.
+
+### 15.8 Validate the first tracked run
+
+Push or merge a harmless reviewed change and inspect the tracked run. Confirm that:
+
+- The run selects the Entra project root.
+- Terraform initialises with the expected version.
+- Provider authentication succeeds.
+- The plan contains the expected resource changes.
+- The run pauses at the unconfirmed state because Autodeploy is off.
+
+Only confirm after reviewing the resource list and plan output.
+
+## Step 15B — Demonstrate an end-to-end employee hire
+
+This lab demonstrates the complete GitOps path for a synthetic new employee, Jordan Lee.
+
+### 15B.1 Inspect the actual data source
+
+From the repository root:
+
+```bash
+git checkout main
+git pull
+sed -n '1,80p' entra/users.csv
+sed -n '1,80p' entra/users.yaml
+```
+
+Check which file the Terraform resources actually decode. In the recorded implementation, the user resources are driven by `entra/users.csv`. The YAML roster is also present and is used by parts of the application/API demonstration, but a YAML-only edit does not create a Terraform user if the Terraform expression is reading CSV. This was a real implementation correction, not a theoretical warning.
+
+### 15B.2 Create a feature branch and add the hire
+
+```bash
+git checkout -b hire-jordan-lee
+```
+
+Add the synthetic employee to the CSV using the existing column names and formatting. Keep the corresponding YAML data consistent with the project schema. Do not add real employee data to this public example.
+
+Before committing, inspect the diff:
+
+```bash
+git diff --check
+git diff -- entra/users.csv entra/users.yaml
+```
+
+Confirm the new row is valid and no existing employee's attributes have been unintentionally changed.
+
+### 15B.3 Commit, push and open the pull request
+
+```bash
+git add entra/users.csv entra/users.yaml
+git commit -m "Add synthetic employee Jordan Lee"
+git push -u origin hire-jordan-lee
+gh pr create --fill
+gh pr checks --watch
+```
+
+The pull request is the review boundary. Check that the change is limited to the intended employee record and that the CI checks complete successfully. Review the Entra and Okta plan comments separately.
+
+### 15B.4 Merge and approve provider runs
+
+After review:
+
+```bash
+gh pr merge --merge --delete-branch
+git checkout main
+git pull
+```
+
+Open the tracked Entra and Okta runs in Spacelift. Review each plan and confirm each stack independently. Do not assume that the Entra apply automatically provisions the Okta identity.
+
+### 15B.5 Verify the result in both identity providers
+
+In Entra admin centre, locate the synthetic user and verify the expected group memberships, including the relevant synced and role-based groups. In Okta Admin Console, locate the corresponding user and verify profile and group membership.
+
+If the user exists in one provider but not the other, treat this as partial completion. Inspect the failed stack's plan and run log, correct the cause and complete the missing provider deployment.
+
+## Step 16 — Register and test the Employee Portal OIDC client
+
+### 16.1 Grant the Terraform automation principal application-registration permission
+
+The Terraform service principal needs the Microsoft Graph application permission `Application.ReadWrite.OwnedBy` to create and manage application registrations it owns. This is narrower than granting a broad directory-wide application administrator role.
+
+The Graph application ID is a public Microsoft identifier; the permission identifier used in the recorded lab is:
+
+```bash
+APP_ID=$(az ad app list --display-name "sp-terraform-PeaceLab-entra" --query "[0].appId" -o tsv)
+echo "Terraform App ID: $APP_ID"
+az ad app permission add --id "$APP_ID" --api 00000003-0000-0000-c000-000000000000 --api-permissions 18a4783c-866b-4cc7-a460-3d5e5662c884=Role
+az ad app permission admin-consent --id "$APP_ID"
+az ad app permission list --id "$APP_ID" -o table
+```
+
+The final command is a verification step. Confirm that the permission is present and consented before asking Terraform to create the portal app. The command requires an appropriately privileged administrator session.
+
+### 16.2 Add the portal app registration in Terraform
+
+Create a feature branch from the latest main:
+
+```bash
+git checkout main
+git pull
+git checkout -b oidc-portal-app
+```
+
+Add the Employee Portal app registration and service principal to `entra/apps.tf`, following the resource structure already used in the repository. The important design settings are:
+
+- A public OIDC client suitable for interactive sign-in.
+- A localhost redirect URI for the local demonstration.
+- No client secret in the Python client.
+- App-role assignment required on the enterprise application.
+- Optional identity claims only where supported and needed.
+- A Terraform output for the portal client ID.
+
+Format and validate before opening the PR:
+
+```bash
+cd entra
+terraform fmt -recursive
+terraform validate
+terraform plan
+cd ..
+git diff --check
+git diff
+```
+
+Commit and deploy through the normal PR and Spacelift workflow. Verify the app registration and service principal exist before moving to user assignment.
+
+### 16.3 Assign the synced employee group
+
+In Entra admin centre:
+
+1. Open **Enterprise applications → All applications**.
+2. Search for **PeaceLab Employee Portal**. If it is not visible, clear any active filter such as an empty Application ID filter.
+3. Open **Users and groups**.
+4. Select **Add user/group**.
+5. Choose **PeaceLab Synced Users**.
+6. Select and assign the group.
+7. Confirm the group appears in the assignment list.
+
+Because the service principal requires assignment, a user outside the assigned group should not be able to sign in to the enterprise application.
+
+### 16.4 Grant delegated User.Read consent
+
+The portal's sign-in example requests delegated Microsoft Graph `User.Read`. In a tenant where users cannot consent to applications, an administrator must grant consent once.
+
+Use the app registration's **API permissions → Grant admin consent** action. Verify the permission shows as granted. Consent and enterprise application assignment are separate checks: consent authorises the requested delegated permission, while assignment controls who may access the enterprise app.
+
+### 16.5 Create the local Python client
+
+The repository now includes:
+
+- `apps/oidc-signin/signin.py`
+- `apps/oidc-signin/requirements.txt`
+
+From the repository root:
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment:
+
+```bash
+# Git Bash on Windows
+source .venv/Scripts/activate
+
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Install the dependency:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r apps/oidc-signin/requirements.txt
+```
+
+Set the two runtime values in the terminal. Do not hard-code them into Python:
+
+```bash
+export PEACELAB_CLIENT_ID="<EMPLOYEE_PORTAL_CLIENT_ID>"
+export PEACELAB_TENANT_ID="<DIRECTORY_TENANT_ID>"
+python apps/oidc-signin/signin.py
+```
+
+MSAL creates the PKCE verifier/challenge, starts the localhost redirect listener, opens the browser and redeems the authorisation code. The script prints the returned ID-token claims as JSON. Sign in using an enabled synthetic user assigned to **PeaceLab Synced Users**.
+
+### 16.6 Interpret the claims
+
+- `iss`: the issuer that created the token.
+- `aud`: the application client ID for which the ID token was issued.
+- `oid`: the user's tenant-local object identifier.
+- `tid`: the directory tenant identifier.
+- `preferred_username`: sign-in name, where emitted.
+- `email`: optional and not guaranteed; it may be absent if the user's mail attribute or requested scopes/claims do not provide it.
+- `groups`: group object identifiers where group claims are configured and fit in the token.
+
+The script decodes and displays claims for learning. Do not use unvalidated decoded claims as an API authorisation decision, and do not publish a live token or a screenshot containing personal identifiers.
+
+### 16.7 Commit the sign-in client
+
+Ensure `.venv/` is ignored, then commit the client through a PR:
+
+```bash
+grep -qxF '.venv/' .gitignore || echo '.venv/' >> .gitignore
+git checkout -b oidc-signin-script
+git add .gitignore apps/oidc-signin/signin.py apps/oidc-signin/requirements.txt
+git commit -m "Add Python OIDC PKCE sign-in client"
+git push -u origin oidc-signin-script
+gh pr create --fill
+gh pr checks --watch
+```
+
+After checks pass:
+
+```bash
+gh pr merge --merge --delete-branch
+git checkout main
+git pull
+```
+
+## Step 17A — Register the PeaceLab HR API resource application
+
+The portal and the API are separate application identities. The portal is the client; the HR API is the resource server. The API registration exposes a delegated permission named `Employees.Read`.
+
+### 17A.1 Create a feature branch
+
+```bash
+git checkout main
+git pull
+git checkout -b hr-api-app
+```
+
+### 17A.2 Update the Entra Terraform app resources
+
+Add the HR API app registration, Application ID URI, delegated scope and service principal in `entra/apps.tf`. Use a generated UUID for the scope identifier and preserve it after deployment. The scope's human-readable value is `Employees.Read`.
+
+Add an output for the HR API client ID in `entra/output.tf`. The client ID is used by the API and by the portal client when requesting the resource scope. Do not publish your real tenant's app IDs in this public repository; use placeholders in documentation.
+
+### 17A.3 Format, validate and review
+
+```bash
+cd entra
+terraform fmt -recursive
+terraform validate
+terraform plan
+cd ..
+git diff --check
+git diff -- entra/apps.tf entra/output.tf
+```
+
+The recorded lab corrected a schema placement error during this step. Keep the scope declaration inside the application resource's supported schema and rerun both `terraform fmt` and `terraform validate` after moving it. Do not rely on a visually plausible HCL block; provider schema validation is the check.
+
+### 17A.4 Deploy and grant portal consent
+
+Commit the Terraform change and deploy through the pull-request and Spacelift workflow. After the API app registration exists:
+
+1. Open **App registrations → PeaceLab HR API**.
+2. Confirm its Application ID URI.
+3. Open **Expose an API** and confirm the enabled `Employees.Read` delegated scope.
+4. Open **PeaceLab Employee Portal → API permissions**.
+5. Add the HR API delegated permission if it is not already present.
+6. Grant administrator consent where required.
+7. Confirm the portal's permission grant is visible.
+
+Useful verification commands:
+
+```bash
+PORTAL_ID=$(az ad app list --display-name "PeaceLab Employee Portal" --query "[0].appId" -o tsv)
+HR_API_ID=$(az ad app list --display-name "PeaceLab HR API" --query "[0].appId" -o tsv)
+TENANT_ID=$(az account show --query tenantId -o tsv)
+printf 'Tenant: %s\nPortal: %s\nHR API: %s\n' "$TENANT_ID" "$PORTAL_ID" "$HR_API_ID"
+az ad app permission list-grants --id "$PORTAL_ID" -o table
+```
+
+These commands query your current tenant and avoid copying tenant-specific identifiers into source files.
+
+## Step 17B — Build and test the protected HR API
+
+### 17B.1 Create the runtime environment
+
+```bash
+git checkout main
+git pull
+git checkout -b hr-api-code
+mkdir -p apps/hr-api
+python -m venv .venv
+source .venv/Scripts/activate
+python -m pip install flask "PyJWT[crypto]" pyyaml requests msal
+```
+
+On macOS/Linux, activate with `source .venv/bin/activate`. The project requirements are recorded in `apps/hr-api/requirements.txt`.
+
+### 17B.2 Configure the API
+
+The API reads the tenant ID, API client ID and allowed group object IDs from the process environment. Use the exact variable names in the committed source:
+
+```bash
+export PEACELAB_TENANT_ID="<DIRECTORY_TENANT_ID>"
+export HR_API_CLIENT_ID="<HR_API_APPLICATION_ID>"
+export HR_ALLOWED_GROUP_IDS="<SG_IT_OBJECT_ID>,<SG_HR_OBJECT_ID>"
+```
+
+The API uses group object IDs rather than display names because Entra group claims contain immutable identifiers. Retrieve your own group IDs:
+
+```bash
+az ad group show --group "SG-IT" --query "{displayName:displayName,id:id}" -o table
+az ad group show --group "SG-HR" --query "{displayName:displayName,id:id}" -o table
+```
+
+The service loads the synthetic employee roster from the repository YAML file. It should not be pointed at a real HR production export for this demonstration.
+
+### 17B.3 Start the Flask resource server
+
+Terminal 1:
+
+```bash
+python apps/hr-api/api.py
+```
+
+The recorded implementation listens on port 5001 and protects `GET /employees`. Keep this process running while executing the tests from a second terminal.
+
+### 17B.4 Configure the client
+
+Terminal 2, activate the same virtual environment and set:
+
+```bash
+export PEACELAB_CLIENT_ID="<EMPLOYEE_PORTAL_CLIENT_ID>"
+export PEACELAB_TENANT_ID="<DIRECTORY_TENANT_ID>"
+export HR_API_CLIENT_ID="<HR_API_APPLICATION_ID>"
+export HR_API_URL="http://127.0.0.1:5001/employees"
+```
+
+The client requests the delegated scope:
+
+```text
+api://<HR_API_APPLICATION_ID>/Employees.Read
+```
+
+It uses MSAL to authenticate the user and Requests to call the API with the returned access token.
+
+### 17B.5 Run the five security tests
+
+**Test 1 — no token (expect 401):**
+
+```bash
+curl -i http://127.0.0.1:5001/employees
+```
+
+This confirms the endpoint rejects a request without an Authorization header.
+
+**Test 2 — fake token (expect 401):**
+
+```bash
+curl -i -H "Authorization: Bearer not-a-real-token" http://127.0.0.1:5001/employees
+```
+
+This confirms a malformed token cannot pass JWT signature validation.
+
+**Test 3 — ID token instead of API access token (expect 401):**
+
+```bash
+python apps/hr-api/call_api.py idtoken
+```
+
+The ID token's audience is the Employee Portal client, not the HR API. The API must reject it even though it was issued by Entra and cryptographically signed.
+
+**Test 4 — allowed user with API access token (expect 200):**
+
+```bash
+python apps/hr-api/call_api.py
+```
+
+Sign in as a synthetic user assigned to the portal and belonging to one of the allowed groups (for example, SG-IT or SG-HR). The request should pass signature, issuer, audience, expiry, scope and group checks.
+
+**Test 5 — valid token but user outside allowed groups (expect 403):**
+
+Run the client as an assigned synthetic user who does not belong to SG-IT or SG-HR. The token can be valid and contain `Employees.Read`, but the API should still deny access because group authorisation fails.
+
+### 17B.6 Interpret the five results
+
+| Test | Expected | Control proved |
+|---|---:|---|
+| No bearer token | 401 | Token presence |
+| Fake token | 401 | Signature/format validation |
+| ID token | 401 | Audience separation |
+| Allowed API access token | 200 | Full authentication and authorisation |
+| Valid token, disallowed group | 403 | Group-based authorisation |
+
+A 401 means the request did not establish valid API authentication. A 403 means the caller authenticated but did not satisfy the API's authorisation requirements. Do not change the API to return 200 simply to make the demonstration pass; investigate the token audience, scope and group claims.
+
+### 17B.7 Commit the API implementation
+
+After testing:
+
+```bash
+deactivate
+git status --short
+git add apps/hr-api
+git commit -m "Protect HR API with OAuth 2.0 access tokens"
+git push -u origin hr-api-code
+gh pr create --fill
+gh pr checks --watch
+```
+
+After the checks pass and the change is reviewed:
+
+```bash
+gh pr merge --merge --delete-branch
+git checkout main
+git pull
+```
+
+## Phase 2 troubleshooting reference
+
+| Error / symptom | Root cause to investigate | Corrective action |
+|---|---|---|
+| Spacelift Entra run reports `AADSTS7000215` | Client secret ID used instead of secret value | Rotate the secret, copy its Value and update the masked stack variable |
+| Stack does not trigger on roster edit | Roster path not included in project globs | Confirm both CSV and YAML globs are configured |
+| Hire absent from plan | Terraform reads CSV while only YAML was edited | Update the actual CSV source and keep YAML aligned |
+| App registration permission denied | Automation principal lacks `Application.ReadWrite.OwnedBy` or consent | Add the required permission and obtain admin consent |
+| Employee Portal hidden in Enterprise applications | Active search filter is excluding it | Clear the filter and search again |
+| Portal sign-in denied | Group assignment or policy requirement not met | Check enterprise app assignment and sign-in logs |
+| OIDC redirect URI mismatch | Registered and local redirect URIs differ | Match exact localhost URI and scheme |
+| Email claim absent | Optional claim not populated for the user/token request | Treat email as optional; use stable object ID for identity |
+| API 401 | Wrong token type, issuer, audience, expiry or signature | Inspect the access token intended for the HR API and API configuration |
+| API 403 | Missing delegated scope or group membership | Verify `Employees.Read` consent and the user's group object IDs |
+
