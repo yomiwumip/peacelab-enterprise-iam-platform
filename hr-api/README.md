@@ -1,5 +1,9 @@
 # PeaceLab HR API
 
-The demonstration is a Flask resource server protected by Microsoft Entra OAuth 2.0 access tokens. The API must validate token signature, issuer, audience and expiry, require Employees.Read, and enforce the documented group authorisation rule before returning employee data.
+The HR API is a demonstration resource server protected by Microsoft Entra OAuth 2.0 access tokens.
 
-Do not trust an ID token at the API. Do not log bearer tokens or return real employee data. Implementation and tests will be added after reconciling the original source code and configuration.
+The API validates the token signature, issuer, audience and expiry, requires the delegated `Employees.Read` scope, and applies group-based authorisation before returning protected employee resources.
+
+An ID token is not accepted as an API access token. Authentication and authorisation are separate checks: a valid token does not automatically grant access to the requested resource.
+
+Use synthetic employee data only. Do not log bearer tokens or expose unnecessary personal information.
