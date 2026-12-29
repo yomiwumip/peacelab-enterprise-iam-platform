@@ -115,7 +115,7 @@ IAM-Terraform/
 * **TFLint** (`>= 0.50.0`) for provider-aware static code analysis
 * **Git & GitHub Account** (`PeaceLabportal/IAM-Terraform`)
 * **Microsoft Entra ID Tenant** (with Global Administrator / Privileged Role Administrator access to register the automation Service Principal)
-* **Okta Integrator / Developer Tenant** (`<your-okta-domain>`)
+* **Okta Integrator / Developer Tenant** (`<OKTA_ORG>.okta.com`)
 * **Spacelift Account** connected to GitHub for remote Terraform state management and GitOps runs
 
 ---
@@ -274,7 +274,7 @@ resource "azuread_user" "users" {
 
 ### Step 8: Okta OAuth 2.0 API Services App (Private Key JWT Auth)
 
-**What we are doing:** Configuring machine-to-machine authentication for Okta (`<your-okta-domain>`) without static SSWS API tokens.
+**What we are doing:** Configuring machine-to-machine authentication for Okta (`<OKTA_ORG>.okta.com`) without static SSWS API tokens.
 
 1. Generated a 2048-bit RSA key pair locally and registered the public key JWK on an Okta **API Services** app named **`sp-terraform-PeaceLab-okta`**.
 2. Granted least-privilege OAuth scopes (`okta.users.manage`, `okta.groups.manage`, `okta.apps.manage`, `okta.policies.manage`, `okta.roles.manage`) and assigned the **Super Administrator** admin role to the service app.
@@ -425,8 +425,21 @@ git push -u origin jml/onboard-or-offboard-user
 
 ---
 
-## Phase 2 implementation
+## 8. Important Implementation Notes
 
-Continue with the [Phase 2 step-by-step guide](docs/implementation/phase-2.md), covering Entra GitOps, the end-to-end employee hire, OIDC sign-in, HR API registration and OAuth 2.0 API protection.
+This README documents the lab design and configuration described in the project notes. Before treating the repository as production-ready, verify provider resource arguments and permissions against the versions actually pinned in your Terraform configuration.
 
-For the implementation sequence, see [implementation guides](docs/implementation/README.md).
+- Confirm the Entra and Okta provider schemas and resource names against the installed provider versions.
+- Review whether each API permission and Okta OAuth scope is the minimum required for the resources being managed.
+- Use workload identity federation or another supported short-lived credential mechanism where possible; protect any required private key outside the repository.
+- Treat removal of a user from the CSV as a potentially destructive Terraform change. Review the plan and confirm the required retention, suspension, and deletion behaviour before applying.
+- Test Conditional Access and sign-on policies with emergency-access arrangements and a controlled test population before broad enforcement.
+- Keep Terraform state encrypted, access-controlled and backed up. Never commit state files or secret-bearing variable files.
+
+## 9. Project status and evidence
+
+Phase 1 implements the multi-IdP JML foundation, RBAC, provider automation, CI and governed Terraform deployment. Phase 2 extends the platform with Entra GitOps, an employee hire workflow, OIDC sign-in and a protected HR API.
+
+Continue with the [Phase 2 step-by-step implementation guide](docs/implementation/phase-2.md). The per-component runbooks are available for [Entra](entra/README.md), [Okta](okta/README.md), [Employee Portal](employee-portal/README.md) and the [HR API](hr-api/README.md).
+
+See [architecture](docs/architecture/README.md), [security](docs/security/README.md) and [verification](tests/README.md) for the operational design and test procedures.
