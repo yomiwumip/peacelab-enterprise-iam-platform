@@ -1,5 +1,11 @@
 # PeaceLab Employee Portal
 
-The portal demonstrates OpenID Connect sign-in using the authorisation-code flow with PKCE. The recorded walkthrough uses Python to launch sign-in and inspect an ID token. The next stage requests an OAuth 2.0 access token for the HR API using Employees.Read.
+The Employee Portal demonstrates user sign-in with OpenID Connect using the authorisation-code flow with Proof Key for Code Exchange (PKCE).
 
-An ID token establishes authentication context for the client. It is not an API access token. Keep client configuration and secrets out of source control; prefer a public-client PKCE design where appropriate.
+After authentication, the client requests an OAuth 2.0 access token for the PeaceLab HR API with the delegated `Employees.Read` permission.
+
+## Token handling
+
+The ID token provides authentication information to the client application. It is not an API access token and must not be sent to the HR API as a substitute for one.
+
+Use the appropriate public-client configuration for PKCE. Keep application secrets and tenant-specific configuration out of source control.
