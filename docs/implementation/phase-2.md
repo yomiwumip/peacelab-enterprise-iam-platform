@@ -1,8 +1,20 @@
 # Phase 2 — GitOps delivery, OIDC sign-in and protected HR API
 
-This guide extends the Phase 1 multi-identity-provider platform. It follows the recorded implementation sequence: Spacelift-managed Entra delivery, an end-to-end employee hire, OIDC authentication, API registration and OAuth 2.0 resource-server protection.
+**Phase 2 extends the PeaceLab identity platform from directory provisioning into a complete, governed employee access journey.** It moves Terraform execution into Spacelift, proves the joiner workflow through a reviewed change, implements employee sign-in using OIDC authorisation code with PKCE, and protects an HR API with OAuth 2.0 access-token validation.
 
-Use your own tenant and application values. Never copy secrets, tenant identifiers or real employee details into this public repository.
+## Phase 2 at a glance
+
+| Stage | Engineering outcome |
+|---|---|
+| Step 15 | Entra Terraform stack managed by Spacelift with remote state, masked credentials and manual approval |
+| Step 15B | Synthetic employee hire proposed through Git, reviewed through a pull request and processed by separate provider stacks |
+| Step 16 | Employee Portal application registration and OIDC sign-in using MSAL with PKCE |
+| Step 17A | HR API resource application registration and `Employees.Read` scope |
+| Step 17B | Flask resource server validates Entra access tokens and enforces group-based authorisation |
+
+Each stage below retains the implementation sequence and provides the objective, configuration actions, rationale, commands and verification evidence needed to reproduce the build.
+
+---
 
 ## Prerequisites
 
