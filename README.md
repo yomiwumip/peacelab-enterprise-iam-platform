@@ -1,37 +1,42 @@
-# PeaceLab — Multi-IdP Identity & Access Management (IAM) as Code
+# PeaceLab — Enterprise Identity Platform as Code
 
-Automated **Joiner–Mover–Leaver (JML)** identity lifecycle management, **Role-Based Access Control (RBAC)**, and **Zero-Trust authentication policies** across **Microsoft Entra ID** and **Okta**—driven from a single HR CSV source of truth (`entra/users.csv`) using **Terraform**, **GitHub Actions**, and **Spacelift**.
+**Multi-IdP identity lifecycle automation across Microsoft Entra ID and Okta, delivered with Terraform, GitHub Actions and Spacelift.** The platform uses an HR roster as the workforce source of truth and extends the identity journey into an employee OIDC sign-in experience and a protected HR API.
 
-> **Why this project matters:** In modern enterprise environments, organizations rarely rely on a single Identity Provider (IdP). When HR onboards, transfers, or offboards an employee, manually updating accounts across multiple IdPs introduces human error, privilege creep, and orphaned accounts. This project solves that problem by treating identity configuration as declarative, version-controlled infrastructure with automated CI validation and human-approved GitOps deployments.
+The implementation is documented as an engineering build, not just a collection of Terraform files. Each stage explains the objective, the change made, the reason for the design, the configuration and commands involved, and how the result is verified.
+
+## Project at a glance
+
+| Area | Implementation |
+|---|---|
+| Workforce source | Version-controlled synthetic HR roster (`entra/users.csv`) |
+| Identity providers | Microsoft Entra ID and Okta |
+| Infrastructure as code | Terraform with independent provider roots and state boundaries |
+| Identity lifecycle | Joiner, mover and leaver workflows driven by roster changes |
+| Identity governance | Department groups, group rules, RBAC and access policies |
+| Authentication | OIDC sign-in with Microsoft Authentication Library (MSAL) and PKCE |
+| API protection | OAuth 2.0 access-token validation and group-based authorisation |
+| Continuous integration | GitHub Actions formatting, validation and static analysis |
+| Deployment control | Spacelift remote state, speculative plans and manual approval |
+
+## Engineering walkthrough
+
+The repository is organised around the actual implementation sequence. Phase 1 establishes the multi-IdP foundation (Steps 1–14). Phase 2 extends that foundation into governed GitOps delivery, browser sign-in and a protected API (Steps 15–17B).
+
+| Phase | Scope | Detailed guide |
+|---|---|---|
+| Phase 1 | Workstation, Terraform foundations, Entra, Okta, JML, CI and GitOps | This README — Steps 1–14 |
+| Phase 2 | Spacelift delivery, employee hire, OIDC/PKCE and protected HR API | [Phase 2 implementation](docs/implementation/phase-2.md) |
+| Architecture | Trust boundaries, state separation and identity/API data flows | [Architecture guide](docs/architecture/README.md) |
+| Component runbooks | Entra, Okta, Employee Portal, HR API and test procedures | [Implementation index](docs/implementation/README.md) |
+
+## Build principles
+
+- **One workforce record, separately controlled identity systems.** Entra and Okta consume the same synthetic employee source, while retaining independent credentials, state and deployment outcomes.
+- **Review before change.** Terraform plans are inspected before apply; CI checks configuration before deployment.
+- **Least privilege and explicit trust boundaries.** Provider credentials remain in the deployment platform, and API access is authorised using validated access tokens rather than trusting a browser-supplied identity claim.
+- **Evidence-led verification.** Each stage is validated through Terraform output, provider state, application behaviour, audit records or automated tests as appropriate.
 
 ---
-
-## Table of Contents
-
-1. [System Architecture & Data Flow](#1-system-architecture--data-flow)
-2. [Repository Layout](#2-repository-layout)
-3. [Prerequisites & Tooling](#3-prerequisites--tooling)
-4. [Step-by-Step Implementation Guide](#4-step-by-step-implementation-guide)
-   - [Step 1: Workstation & CLI Tooling Setup](#step-1-workstation--cli-tooling-setup)
-   - [Step 2: Modular Repository Architecture](#step-2-modular-repository-architecture)
-   - [Step 3: HR CSV Data Model (Single Source of Truth)](#step-3-hr-csv-data-model-single-source-of-truth)
-   - [Step 4: Microsoft Entra ID Service Principal & Least-Privilege API Permissions](#step-4-microsoft-entra-id-service-principal--least-privilege-api-permissions)
-   - [Step 5: Declarative Entra ID User Provisioning (`csvdecode` & `for_each`)](#step-5-declarative-entra-id-user-provisioning-csvdecode--for_each)
-   - [Step 6: Entra ID Security Groups & Dynamic RBAC Rules](#step-6-entra-id-security-groups--dynamic-rbac-rules)
-   - [Step 7: Entra ID Enterprise App & Zero-Trust Conditional Access](#step-7-entra-id-enterprise-app--zero-trust-conditional-access)
-   - [Step 8: Okta OAuth 2.0 API Services App (Private Key JWT Auth)](#step-8-okta-oauth-20-api-services-app-private-key-jwt-auth)
-   - [Step 9: Cross-IdP Okta User & Group Synchronization](#step-9-cross-idp-okta-user--group-synchronization)
-   - [Step 10: Okta OIDC Application & Role Assignment](#step-10-okta-oidc-application--role-assignment)
-   - [Step 11: Okta Password, MFA & Global Session Policies](#step-11-okta-password-mfa--global-session-policies)
-   - [Step 12: End-to-End Joiner–Mover–Leaver (JML) Lifecycle Testing](#step-12-end-to-end-joinermoverleaver-jml-lifecycle-testing)
-   - [Step 13: GitHub Actions Continuous Integration (CI) Pipeline](#step-13-github-actions-continuous-integration-ci-pipeline)
-   - [Step 14: GitOps Remote State & Human-Approved Applies with Spacelift](#step-14-gitops-remote-state--human-approved-applies-with-spacelift)
-5. [Day-2 Operations: How to Run a Joiner, Mover, or Leaver](#5-day-2-operations-how-to-run-a-joiner-mover-or-leaver)
-6. [Security & Governance Controls](#6-security--governance-controls)
-7. [Screenshot Directory Checklist](#7-screenshot-directory-checklist)
-
----
-
 ## 1. System Architecture & Data Flow
 
 ```text
