@@ -1,5 +1,11 @@
 # PeaceLab enterprise IAM platform — architecture and data flow
 
+**Architecture view:** the diagram below shows the major platform components and the controlled path from workforce data to identity-provider resources and employee-facing applications.
+
+![PeaceLab Enterprise IAM Platform architecture](../images/enterprise-iam-platform-architecture.png)
+
+> The diagram is the high-level view. The sections below describe the trust boundaries, state separation, execution sequence and partial-failure behaviour in more detail.
+
 ## 1. Architecture objective
 
 The platform demonstrates repeatable Joiner–Mover–Leaver (JML) identity lifecycle management across Microsoft Entra ID and Okta. Workforce identity attributes are represented as version-controlled data. Terraform converts the declared data into provider-specific directory resources. GitHub provides change history and review, GitHub Actions validates repository changes, and Spacelift provides remote execution, state and a manual apply boundary.
